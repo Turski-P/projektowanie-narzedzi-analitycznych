@@ -5,6 +5,10 @@ title: "pna_zad"
 output: html_document
 date: "2026-11-03"
 ---
+potencjalny temat na kolowkiwum w styczniu:
+miara naleznosci miedzy rozkladami
+(dystant lokalny/miara odleglosci)
+
 ```{r}
 library(tidyr)
 ```
@@ -597,3 +601,9 @@ x
 
 ```
 
+<<<<<<< HEAD
+=======
+Po zajeciach 26.11
+Przeczytac Wyk 7 o testowaniu hipotezuzywajac MNW - metody najwiekszej wiarygodnosci
+
+>>>>>>> 59ba00127347ab30725e636f09f136a066543a41
