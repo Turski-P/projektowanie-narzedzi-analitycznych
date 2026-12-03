@@ -1,0 +1,78 @@
+---
+title: "zajpna_zaj9"
+output: html_document
+date: "2026-12-03"
+---
+
+zadanie 1
+```{r}
+x = c(-1.13, -0.62, 0.06, -1.82, -0.27, -0.74, 0.49, -0.35, -0.41, -0.05,
+-0.20, 0.06, -1.06, 0.58, 1.20, 1.59, 0.20, 0.65, -0.53, -0.73,
+-1.16, 1.34, 1.77, 0.70, -0.10, -0.30, 0.60, 0.49, -0.45, -1.15,
+-0.31, 1.30, 0.91, 0.47, -0.44, 1.23, -0.15, 1.22, -1.26, -0.18)
+
+n = length(x)
+
+
+logL = function(mu){
+  s = 0
+  for (i in mu){
+    s = s + (i - mu)^2
+  }
+  
+  wynik = (-(n/2) * log(2*pi) - 1/2* sum(s))
+  
+  return(wynik)
+} 
+
+logL(x)
+```
+zadanie 2
+W bardzo wietrzny dzień w pewnej miejscowości w wielu miejscach rozpalano grilla za pomocą zapałek. Zanotowana została dla każdego przypadku liczba prób do osiągnięcia sukcesu:
+
+
+```{r}
+k = c(0, 0, 3, 1, 3, 11, 0, 7, 2, 3, 4, 2, 0, 1, 2, 1, 3, 2, 4, 2,
+1, 4, 6, 4, 0, 6, 0, 0, 4, 2)
+n = length(k)
+
+logL = function(p) {
+  
+  
+  return(wynik = n * log(p) - n * log(1-p) + log(1-p) * sum(k))
+}
+
+maxLik(logL, start = 0.25)
+est = maxLik(logL, start = 0.5)
+
+p_hat = est$estimate
+lnL_u = est$maximum
+
+maxLik(logL, start = 0.25)$estimate
+
+```
+Zbiór danych z pliku contest_data.csv pochodzi ze strony kaggle.com/jaysobel/kcbs-bbq. Zbiór jest agregatem 1559 konkursów KCBS z lipca 2013 do grudnia 2016 roku (Kansas City Barbeque Society — największa organizacja entuzjastów barbecue i grillowania na świecie, ponad 20 000 członków). Zbiór danych powstał przez scraping strony wydarzeń KCBS.
+
+Wykorzystując niezerowe obserwacje dla zmiennej prize oszacować parametry rozkładu tej zmiennej — mu oraz sigma — metodą największej wiarygodności (zakładając rozkład normalny zmiennej prize).
+
+```{r}
+library(readr)
+
+data = read_csv('data/contest_data.csv')
+x= data$prize
+x = x[x != 0]
+n = length(x)
+logL = function(thatha){
+  th
+  
+  
+  wynik = -n/2 * log(2*pi) - n * log(sigma) - (1/(2*(sigma^2))) * sum((x - mu)^2)
+  
+  return(wynik)
+}
+
+wynik_mnw <- maxLik(logLik = logL, start = c(mean(x), sd(x)))
+wynik_mnw$estimate
+summary(wynik_mnw)
+```
+

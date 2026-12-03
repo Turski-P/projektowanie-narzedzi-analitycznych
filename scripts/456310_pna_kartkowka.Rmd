@@ -1,0 +1,29 @@
+---
+title: "pna_kartkowka"
+output: html_document
+date: "2026-12-03"
+---
+jr.gajda@uw.edu.pl
+
+```{r}
+install.packages("maxLik")
+library(maxLik)
+library(readr)
+dane <- read_csv("/Users/przemekturski/Library/CloudStorage/OneDrive-Osobisty/Pliki studia/5. Ekonometria/projektowanie-narzedzi-analitycznych/data/potegowy_n30.csv")
+
+```
+
+```{r}
+
+
+log_L <- function(theta) {
+  return(sum(log(theta * (x^(theta - 1)))))
+}
+
+
+wynik <- maxLik(logLik = log_L, start = 1)
+
+wynik$estimate
+summary(wynik)
+```
+
